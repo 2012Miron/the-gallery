@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Галерея — просте та легке керування зображеннями</title>
+    <link rel="stylesheet" href="../resources/styles.css">
+    <link rel="icon" href="../resources/imgs/favicon.ico">
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1><img src="../resources/imgs/logo.png" height="60px" alt="Gallery"></h1>
+            <nav id="menu">
+                <a href="#home" class="now">Головна</a>
+                <a href="#features">Можливості</a>
+                <a href="#install">Встановлення</a>
+                <a href="https://github.com/2012Miron/Gallery" target="_blank">GitHub</a>
+            </nav>
+        </header>
+        <br>
+        <main>
+            <div id="home" class="center animation">
+                <h1 class="big">Керуйте зображеннями з легкістю.</h1>
+                <p>
+                    Галерея — це легкий Node.js додаток для перегляду та керування публічними або приватними колекціями зображень.
+                    <br>
+                    Просте налаштування, локальний хостинг та легка інтеграція.
+                </p>
+                <br>
+                <a href="https://github.com/2012Miron/Gallery" class="cta-button" target="_blank">Дивитися на GitHub</a>
+                <br>
+                <br>
+                <br>
+                <img id="first-screenshot" src="../resources/screenshots/uk/Home.png" alt="Приклад головної сторінки Gallery">
+            </div>
+
+            <section id="features">
+                <h2 class="center">Основні можливості</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>🚀 Легкість</h3>
+                        <p>Мінімальні залежності та висока продуктивність. Ідеально для всіх.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🏠 Локальний хостинг</h3>
+                        <p>Простий хостинг на роутеру, виділеному сервері чи локально.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🛠️ Конфігурація</h3>
+                        <p>Ви можете налаштувати, хто може редагувати дані, як працюватимуть стилі, або додати свої скрипти.<br>Все у ваших руках.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔗 Легка інтеграція</h3>
+                        <p>Розроблена для легкої інтеграції в інші Node.js проекти.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screenshots">
+                <h2 class="center">Скріншоти</h2>
+                <div class="screenshot-gallery">
+                    <div class="screenshot-item">
+                        <img src="../resources/screenshots/uk/Home.png" alt="Головна сторінка галереї" class="gallery-trigger">
+                        <p>Головна сторінка галереї</p>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="../resources/screenshots/uk/Login.png" alt="Вхід в акаунт адміністратора та панель редагування" class="gallery-trigger">
+                        <p>Вхід в акаунт адміністратора та панель редагування</p>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="../resources/screenshots/uk/Change.png" alt="Редагування інформації" class="gallery-trigger">
+                        <p>Редагування інформації</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="install">
+                <h2 class="center">Швидке встановлення</h2>
+                <p class="center">Запустіть свою галерею за лічені хвилини.</p>
+                <div class="install-block">
+                    <code>git clone https://github.com/2012Miron/Gallery</code>
+                    <code>cd Gallery</code>
+                    <code>npm install --production</code>
+                    <code>vim settings.json</code>
+                    <code>npm run start</code>
+                </div>
+                <p class="center">Стандартний пароль root-акаунту — <code>1234567890</code>. Змініть його після першого входу.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Miron. Усі права захищені. Ліцензовано під MIT License.</p>
+            <p>
+                <a href="https://github.com/2012Miron/Gallery" target="_blank">Галерея на GitHub</a>,
+                <a href="https://github.com/2012Miron/the-gallery" target="_blank">Цей веб-сайт на GitHub</a>.
+            </p>
+        </footer>
+    </div>
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+        <img src="" alt="" id="lightbox-img">
+        <div class="caption" id="lightbox-caption"></div>
+    </div>
+    <script>
+        localStorage.setItem('preferred-lang', 'uk');
+        document.querySelectorAll('nav#menu a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#') return;
+                e.preventDefault();
+                document.querySelectorAll('nav#menu a').forEach(a => a.classList.remove('now'));
+                this.classList.add('now');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const galleryItems = document.querySelectorAll('.gallery-trigger');
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lightbox-img');
+            const lbCaption = document.getElementById('lightbox-caption');
+
+            galleryItems.forEach(img => {
+                img.addEventListener('click', function (e) {
+                    lbImg.src = this.src;
+                    lbCaption.textContent = this.alt;
+                    lightbox.classList.add('open');
+                    lightbox.setAttribute('aria-hidden', 'false');
+                });
+            });
+
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target.id === 'lightbox-img') return;
+                    lightbox.classList.remove('open');
+                    lightbox.setAttribute('aria-hidden', 'true');
+                    lbImg.src = '';
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                        lightbox.classList.remove('open');
+                        lightbox.setAttribute('aria-hidden', 'true');
+                        lbImg.src = '';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

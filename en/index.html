@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gallery - Simple & Lightweight Image Management</title>
+    <link rel="stylesheet" href="../resources/styles.css">
+    <link rel="icon" href="../resources/imgs/favicon-en.ico">
+</head>
+<body>
+    <!-- All content here was created with using AI, -->
+    <!-- and then edited by a human (me). -->
+    <!-- Licensed under MIT License. -->
+    <div class="page">
+        <header>
+            <h1><img src="../resources/imgs/logo-en.png" height="60px" alt="Gallery"></h1>
+            <nav id="menu">
+                <a href="#home" class="now">Home</a>
+                <a href="#features">Features</a>
+                <a href="#install">Install</a>
+                <a href="https://github.com/2012Miron/Gallery" target="_blank">GitHub</a>
+            </nav>
+        </header>
+        <br>
+        <main>
+            <div id="home" class="center animation">
+                <h1 class="big">Manage your images with ease.</h1>
+                <p>
+                    Gallery is a lightweight Node.js application for viewing and managing public or private collections of images.
+                    <br>
+                    Simple setup, local hosting, and easy integration.
+                </p>
+                <br>
+                <a href="https://github.com/2012Miron/Gallery" class="cta-button" target="_blank">View on GitHub</a>
+                <br>
+                <br>
+                <br>
+                <img id="first-screenshot" src="../resources/screenshots/en/Home.png" alt="Gallery home page example">
+            </div>
+
+            <section id="features">
+                <h2 class="center">Key Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>🚀 Lightweight</h3>
+                        <p>Minimal dependencies and fast performance. Perfect for all.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🏠 Local Hosting</h3>
+                        <p>Simple hosting on a router, dedicated server or locally.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🛠️ Configuration</h3>
+                        <p>You can configure, who can edit data, how styles will be work, or add custom scripts.<br>All in your hands.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔗 Easy Integration</h3>
+                        <p>Designed to be easily integrated into other Node.js projects.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screenshots">
+                <h2 class="center">Screenshots</h2>
+                <div class="screenshot-gallery">
+                    <div class="screenshot-item">
+                        <img src="../resources/screenshots/en/Home.png" alt="Gallery Home Screen" class="gallery-trigger">
+                        <p>Main Gallery View</p>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="../resources/screenshots/en/Login.png" alt="Gallery Login Screen" class="gallery-trigger">
+                        <p>Admin Login</p>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="../resources/screenshots/en/Change.png" alt="Gallery Admin Panel" class="gallery-trigger">
+                        <p>Content Management</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="install">
+                <h2 class="center">Quick Installation</h2>
+                <p class="center">Get your gallery up and running in minutes.</p>
+                <div class="install-block">
+                    <code>git clone https://github.com/2012Miron/Gallery</code>
+                    <code>cd Gallery</code>
+                    <code>npm install --production</code>
+                    <code>vim settings.json</code>
+                    <code>npm run start</code>
+                </div>
+                <p class="center">Default root password is <code>1234567890</code>. Change it after your first login.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Miron. All rights reserved. Licensed under MIT License.</p>
+            <p>
+                <a href="https://github.com/2012Miron/Gallery" target="_blank">Gallery on GitHub</a>,
+                <a href="https://github.com/2012Miron/the-gallery" target="_blank">This Website on GitHub</a>.
+            </p>
+        </footer>
+    </div>
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+        <img src="" alt="" id="lightbox-img">
+        <div class="caption" id="lightbox-caption"></div>
+    </div>
+    <script>
+        localStorage.setItem('preferred-lang', 'en');
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav#menu a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#') return;
+                e.preventDefault();
+                document.querySelectorAll('nav#menu a').forEach(a => a.classList.remove('now'));
+                this.classList.add('now');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Adapt the gallery trigger for the landing page
+        document.addEventListener('DOMContentLoaded', function () {
+            const galleryItems = document.querySelectorAll('.gallery-trigger');
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lightbox-img');
+            const lbCaption = document.getElementById('lightbox-caption');
+
+            galleryItems.forEach(img => {
+                img.addEventListener('click', function (e) {
+                    lbImg.src = this.src;
+                    lbCaption.textContent = this.alt;
+                    lightbox.classList.add('open');
+                    lightbox.setAttribute('aria-hidden', 'false');
+                });
+            });
+
+            // Close lightbox logic
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target.id === 'lightbox-img') return;
+                    lightbox.classList.remove('open');
+                    lightbox.setAttribute('aria-hidden', 'true');
+                    lbImg.src = '';
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                        lightbox.classList.remove('open');
+                        lightbox.setAttribute('aria-hidden', 'true');
+                        lbImg.src = '';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
