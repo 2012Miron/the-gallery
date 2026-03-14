@@ -2,24 +2,23 @@
 <html>
     <head>
     <script>
-        (function() {
-            const userLang = navigator.language || navigator.userLanguage;
-            if (userLang.startsWith('ru')) {
-                location.href = 'ru/index.html';
-            } else if (userLang.startsWith('uk')) {
-                location.href = 'uk/index.html';
-            } else if (userLang.startsWith('en')) {
-                location.href = 'en/index.html';
-            }
-            })();
+        const userLang = navigator.language || navigator.userLanguage;
+        console.log(userLang)
+        if (userLang.startsWith('ru')) {
+            location.href = 'ru/index.html';
+        } else if (userLang.startsWith('uk')) {
+            location.href = 'uk/index.html';
+        } else if (userLang.startsWith('en')) {
+            location.href = 'en/index.html';
+        }
     </script>
     </head>
     <body>
         The redirect page. If you see this text, please go to one of those URLs:
         <ul>
-            <li><a href="en/index.html">/en/</a></li>
-            <li><a href="ru/index.html">/ru/</a></li>
-            <li><a href="uk/index.html">/uk/</a></li>
+            <li><a href="/the-gallery/en/index.html">/en/</a></li>
+            <li><a href="/the-gallery/ru/index.html">/ru/</a></li>
+            <li><a href="/the-galleyr/uk/index.html">/uk/</a></li>
         </ul>
     </body>
 </html>
